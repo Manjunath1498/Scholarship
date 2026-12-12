@@ -1,0 +1,133 @@
+================================================================================
+PROJECT: ScholarFlow — Student Scholarship Management System (SSMS)
+================================================================================
+
+1. OVERVIEW
+--------------------------------------------------------------------------------
+ScholarFlow is a full-stack Student Scholarship Management System built for
+universities and foundations to manage the complete scholarship lifecycle:
+- Student academic & financial profiling
+- Automated 5-criterion eligibility matching (0-100% score)
+- Scholarship discovery, filtering, and bookmarking
+- Multi-stage applications (draft, submit, withdraw) & document uploads
+- Committee evaluation with weighted rubrics, double-blind masking & recusal
+- Admin ranked leaderboard, award allocation & budget/recipient guardrails
+- Student award acceptance/declination & printable official Award Letters
+- Tranche-based disbursement scheduling & ledger tracking
+- In-app notifications & immutable institutional audit trail
+
+2. TECH STACK
+--------------------------------------------------------------------------------
+- Runtime:   Node.js v26.13.0 (ES Modules)
+- Backend:   Express ^5.1.0, cors ^2.8.5, multer ^2.0.0
+- Database:  SQLite via Node built-in node:sqlite (WAL mode, foreign keys ON)
+- Frontend:  React ^19.1.0, TypeScript ^5.8.3, Vite ^6.3.5,
+             Tailwind CSS (@tailwindcss/vite ^4.1.4), lucide-react ^0.511.0
+- Testing:   Node built-in test runner (node --test)
+
+3. PROJECT STRUCTURE
+--------------------------------------------------------------------------------
+E:\New folder (2)\
+|-- ARCHITECTURE.md                     System architecture & data flows
+|-- CHECKLIST.MD                        Implementation & verification checklist
+|-- PHASES.MD                           Project delivery phases & roadmap
+|-- PRD.MD                              Product Requirements Document
+|-- README.md                           Quick start & API reference
+|-- trd.md                              Technical Requirements Document
+|-- project.txt                         This project summary file
+|-- package.json                        Root scripts & ESM configuration
+|-- scripts\
+|   `-- dev.mjs                         Concurrent server + Vite dev launcher
+|-- docs\
+|   `-- ARCHITECTURE.md                 Supplemental architecture design note
+|-- server\
+|   |-- package.json
+|   `-- src\
+|       |-- index.js                    Express app factory & HTTP entrypoint
+|       |-- db\
+|       |   |-- database.js             SQLite schema (10 tables, 6 indexes)
+|       |   `-- seed.js                 Demo data seeder
+|       |-- middleware\
+|       |   |-- auth.js                 scryptSync hashing, HS256 JWT, RBAC
+|       |   `-- upload.js               Multer safe document uploader (5 MB max)
+|       |-- services\
+|       |   |-- eligibility.js          Eligibility & weighted rubric engine
+|       |   `-- audit.js                Audit log & notification helpers
+|       `-- routes\
+|           |-- auth.js                 /api/auth/*
+|           |-- scholarships.js         /api/scholarships/*
+|           |-- applications.js         /api/applications/*
+|           |-- reviews.js              /api/reviews/*
+|           |-- disbursements.js        /api/disbursements/*
+|           `-- admin.js                /api/admin/*
+|-- client\
+|   |-- index.html
+|   |-- package.json
+|   |-- tsconfig.json
+|   |-- vite.config.ts
+|   `-- src\
+|       |-- main.tsx
+|       |-- App.tsx
+|       |-- index.css
+|       |-- types\index.ts
+|       |-- api\client.ts
+|       |-- context\AuthContext.tsx
+|       |-- components\
+|       |   |-- ApplicationModal.tsx
+|       |   |-- AwardLetterModal.tsx
+|       |   |-- Layout.tsx
+|       |   |-- ReviewModal.tsx
+|       |   |-- ScholarshipModal.tsx
+|       |   `-- StatusBadge.tsx
+|       `-- pages\
+|           |-- AdminAuditPage.tsx
+|           |-- AdminDashboard.tsx
+|           |-- AdminDisbursementsPage.tsx
+|           |-- AdminScholarshipsPage.tsx
+|           |-- ApplicationsPage.tsx
+|           |-- LoginPage.tsx
+|           |-- ProfilePage.tsx
+|           |-- ReviewerDashboard.tsx
+|           |-- ScholarshipsPage.tsx
+|           `-- StudentDashboard.tsx
+`-- tests\
+    `-- api.test.js                     Unit & HTTP integration tests (4/4 pass)
+
+4. DATABASE TABLES (SQLite)
+--------------------------------------------------------------------------------
+1. users                  - Accounts & roles (student, reviewer, admin)
+2. student_profiles       - Academic level, major, GPA, income, residency, bio
+3. scholarships           - Programs, pools, caps, rules, rubric weights
+4. bookmarks              - Saved scholarships per student
+5. applications           - Application lifecycle, SOP, eligibility snapshot
+6. application_documents  - Uploaded supporting files & verification status
+7. reviews                - Weighted rubric scores, recommendations, recusals
+8. disbursements          - Semester tranches, amounts, TXN refs, status
+9. audit_logs             - Immutable chronological action log
+10. notifications         - User alerts & read state
+
+5. COMMANDS
+--------------------------------------------------------------------------------
+npm run install:all       Install dependencies for server and client
+npm run seed              Seed SQLite database with university demo data
+npm run dev               Run backend (:4000) and Vite frontend (:5173)
+npm run build             Type-check (tsc -b) and build client/dist/
+npm start                 Serve API and built frontend on http://localhost:4000
+npm test                  Run automated test suite (tests/api.test.js)
+
+6. DEMO ACCOUNTS (Password for all: Password123!)
+--------------------------------------------------------------------------------
+- Student:   student@university.edu    (Maya Lin - CS Undergrad, GPA 3.86)
+- Student:   student2@university.edu   (Liam O'Connor - EE Grad, GPA 3.65)
+- Student:   student3@university.edu   (Sofia Alvarez - Biomed, GPA 3.92)
+- Reviewer:  reviewer@university.edu   (Prof. Marcus Chen)
+- Reviewer:  reviewer2@university.edu  (Dr. Priya Nair)
+- Admin:     admin@university.edu      (Dr. Elena Vance)
+
+7. ENVIRONMENT VARIABLES
+--------------------------------------------------------------------------------
+- PORT              HTTP server port (default: 4000)
+- SSMS_JWT_SECRET   HMAC-SHA256 JWT signing secret (override in production)
+- SSMS_DB_PATH      SQLite file path (default: server/data/scholarship.db)
+- SSMS_UPLOAD_DIR   Upload storage directory (default: server/uploads)
+================================================================================
