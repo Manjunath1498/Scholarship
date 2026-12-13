@@ -3,21 +3,10 @@ import { Award, CheckCircle2, GraduationCap, Moon, ShieldCheck, Sun, Users } fro
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { CASTE_CATEGORIES } from '../utils/format';
+import { BookPreloader } from '../components/BookPreloader';
 
 /* ── Login preloader overlay ─────────────────────────────────────────────── */
-function LoginPreloader({ message }: { message: string }) {
-  return (
-    <div className="sf-preloader-overlay">
-      <div className="sf-preloader-logo">
-        <div className="w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-xl">
-          <GraduationCap className="w-7 h-7" />
-        </div>
-      </div>
-      <div className="sf-preloader-ring" />
-      <span className="sf-preloader-text">{message}</span>
-    </div>
-  );
-}
+// Replaced by BookPreloader component imported above.
 
 export function LoginPage() {
   const { login, register } = useAuth();
@@ -87,7 +76,7 @@ export function LoginPage() {
   return (
     <>
       {/* ── Preloader overlay ──────────────────────────────────────────── */}
-      {busy && preloaderMsg && <LoginPreloader message={preloaderMsg} />}
+      {busy && preloaderMsg && <BookPreloader message={preloaderMsg} overlay={true} />}
 
       <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row relative">
 

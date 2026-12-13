@@ -27,7 +27,7 @@ export function ReviewerDashboard() {
     loadQueue();
   }, []);
 
-  const evaluatedCount = queue.filter((q) => q.my_review && !q.my_review.recommendation.includes('recused')).length;
+  const evaluatedCount = queue.filter((q) => q.my_review && q.my_review.recommendation !== 'recused').length;
   const pendingCount = queue.filter((q) => !q.my_review).length;
 
   return (

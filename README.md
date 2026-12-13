@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ScholarFlow — Student Scholarship Management System
 
 A full-stack, real-world **Student Scholarship Management System (SSMS)** designed for universities, colleges, and institutional foundations. It manages the complete scholarship lifecycle: student profiling, automated rule-based eligibility matching, application & document submission, double-blind committee rubric evaluation, budget-guarded award allocation, tranche-based fund disbursement, printable award letters, and an immutable audit trail.
@@ -112,6 +111,3 @@ In production mode, Express serves both `/api/*` and the compiled React app (`cl
 - `GET /api/admin/audit-logs` — View institutional audit trail *(Admin)*
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete database ER diagram, workflow state machine, and production scaling recommendations.
-=======
-# Scholarship
->>>>>>> 047b29e6e482adb3cf3c983e4a0d19632ce1743f

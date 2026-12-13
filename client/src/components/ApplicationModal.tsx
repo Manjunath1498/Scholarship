@@ -73,7 +73,7 @@ export function ApplicationModal({
           }),
         });
         onSaved();
-        onClose();
+        if (submit) onClose();
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to save application.');

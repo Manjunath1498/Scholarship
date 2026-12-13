@@ -13,6 +13,7 @@ import { AdminScholarshipsPage } from './pages/AdminScholarshipsPage';
 import { AdminDisbursementsPage } from './pages/AdminDisbursementsPage';
 import { AdminAuditPage } from './pages/AdminAuditPage';
 import { DownloadsPage } from './pages/DownloadsPage';
+import { BookPreloader } from './components/BookPreloader';
 
 function AppShell() {
   const { user, loading } = useAuth();
@@ -28,14 +29,7 @@ function AppShell() {
   }, [user?.id, user?.role]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-sm text-slate-600 dark:text-slate-400">
-        <div className="flex flex-col items-center gap-4">
-          <div className="sf-preloader-ring" />
-          <span className="sf-preloader-text">Loading ScholarFlow…</span>
-        </div>
-      </div>
-    );
+    return <BookPreloader overlay={false} message="Loading ScholarFlow…" />;
   }
 
   if (!user) {

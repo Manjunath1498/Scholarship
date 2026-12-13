@@ -1,7 +1,7 @@
 ﻿import { Download, FileText, CheckCircle2, BookOpen, Shield, Users, Award, IndianRupee } from 'lucide-react';
 
-const DOCUMENT_URL = '/downloads/ScholarFlow-Project-Document.pdf';
-const DOCUMENT_NAME = 'ScholarFlow-Project-Document.pdf';
+const DOCUMENT_URL = '/downloads/ManjunathSM 4AL25CS073.pdf';
+const DOCUMENT_NAME = 'ManjunathSM 4AL25CS073.pdf';
 
 const includes = [
   { icon: <BookOpen className="w-4 h-4" />, title: 'Executive Summary & Objectives', desc: 'Project purpose, goals, and the problem ScholarFlow solves for institutions.' },
