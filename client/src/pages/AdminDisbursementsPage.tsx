@@ -24,8 +24,11 @@ export function AdminDisbursementsPage() {
       ]);
       setDisbursements(dRes.disbursements);
       setAcceptedApps(aRes.applications);
-      if (!appId && aRes.applications.length > 0) {
+      // Always reset to first accepted app so dropdown never shows a stale/invalid selection
+      if (aRes.applications.length > 0) {
         setAppId(String(aRes.applications[0].id));
+      } else {
+        setAppId('');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load disbursements.');

@@ -265,6 +265,7 @@ export function createAuthRouter(db, { requireAuth }) {
         action: 'PROFILE_UPDATED',
         entityType: 'user',
         entityId: req.user.id,
+        details: { fields_updated: Object.keys(body).filter((k) => body[k] !== undefined) },
       });
 
       db.exec('COMMIT');
